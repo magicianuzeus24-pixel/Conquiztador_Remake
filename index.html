@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CONQUIZTADOR - Cucerește România</title>
+
+    <link rel="stylesheet" href="leaflet/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="top-header">
+            <h1>CONQUIZTADOR</h1>
+            <p>Cucerește România!</p>
+        </header>
+
+        <!-- MENIUL PRINCIPAL -->
+        <section id="main-menu" class="menu">
+
+            <h2>MENIUL PRINCIPAL</h2>
+
+            <p>Introdu numele celor trei jucători:</p>
+
+            <div class="player-inputs">
+
+                <input
+                    type="text"
+                    id="player1"
+                    placeholder="Numele Jucătorului 1"
+                >
+
+                <input
+                    type="text"
+                    id="player2"
+                    placeholder="Numele Jucătorului 2"
+                >
+
+                <input
+                    type="text"
+                    id="player3"
+                    placeholder="Numele Jucătorului 3"
+                >
+
+            </div>
+
+            <button id="start-button">
+                ÎNCEPE JOCUL
+            </button>
+
+        </section>
+
+        <!-- ECRANUL DE JOC -->
+        <section id="game-screen" class="game-screen hidden">
+
+            <h2>CLASAMENTUL JUCĂTORILOR</h2>
+
+            <!-- CEI TREI JUCĂTORI -->
+            <div class="players">
+
+                <div class="player-card player-one">
+                    <h3 id="name1">Jucătorul 1</h3>
+                    <p>Teritorii: <span id="score1">0</span></p>
+                    <p>PAJ: <span id="paj1">1000</span></p>
+                    <p>PRC: <span id="prc1">0%</span></p>
+                </div>
+
+                <div class="player-card player-two">
+                    <h3 id="name2">Jucătorul 2</h3>
+                    <p>Teritorii: <span id="score2">0</span></p>
+                    <p>PAJ: <span id="paj2">1000</span></p>
+                    <p>PRC: <span id="prc2">0%</span></p>
+                </div>
+
+                <div class="player-card player-three">
+                    <h3 id="name3">Jucătorul 3</h3>
+                    <p>Teritorii: <span id="score3">0</span></p>
+                    <p>PAJ: <span id="paj3">1000</span></p>
+                    <p>PRC: <span id="prc3">0%</span></p>
+                </div>
+
+            </div>
+
+            <!-- HARTA ROMÂNIEI -->
+            <div class="map-section">
+
+                <h2>HARTA TERITORIILOR</h2>
+
+                <p>Alege un județ pentru a-l cuceri!</p>
+
+                <div id="romania-map"></div>
+
+                <p id="territory-message">
+                    Se pregătește harta României...
+                </p>
+
+            </div>
+
+            <p id="turn-message">
+                Pregătiți-vă de joc!
+            </p>
+
+            <button id="back-button">
+                ÎNAPOI LA MENIU
+            </button>
+
+        </section>
+
+    </main>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

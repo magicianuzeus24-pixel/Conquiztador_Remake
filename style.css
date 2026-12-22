@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle, #29445c, #101b2c);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 550px;
+    padding: 35px;
+    text-align: center;
+    background: #17283b;
+    border: 3px solid #bd9146;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #000;
+}
+
+.top-header {
+    margin-bottom: 45px;
+}
+
+.top-header h1 {
+    font-size: 48px;
+    color: #e5bd69;
+    letter-spacing: 5px;
+    text-shadow: 2px 3px 5px black;
+}
+
+.top-header p {
+    margin-top: 12px;
+    color: #d5d5d5;
+    font-size: 18px;
+}
+
+.menu h2,
+.game-screen h2 {
+    color: #e5bd69;
+    margin-bottom: 25px;
+}
+
+.player-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+    margin: auto;
+    text-align: left;
+}
+
+.player-inputs input {
+    padding: 12px;
+    border: 2px solid #bd9146;
+    border-radius: 6px;
+    background: #263d53;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: linear-gradient(#e5bd69, #a8782d);
+    border: 2px solid #f4d28c;
+    border-radius: 8px;
+    color: #1b2530;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: scale(1.03);
+}
+
+.players {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.player-card {
+    background: #263d53;
+    border: 2px solid #bd9146;
+    padding: 25px;
+    min-width: 200px;
+    border-radius: 10px;
+}
+
+.player-card h3 {
+    color: #e5bd69;
+    margin-bottom: 12px;
+}
+
+#turn-message {
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.map-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #20364b;
+    border: 2px solid #bd9146;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#romania-map {
+    display: block;
+    width: 100%;
+    height: 600px;
+    min-height: 600px;
+    margin: 20px auto;
+    border: 3px solid #bd9146;
+    border-radius: 12px;
+    background: #17283b;
+}
+
+
+@media (max-width: 600px) {
+    .top-header h1 {
+        font-size: 30px;
+    }
+
+    .game-container {
+        padding: 20px;
+    }
+
+    #romania-map {
+        height: 430px;
+        min-height: 430px;
+    }
+}/* AICI, DUPĂ ULTIMA ACOLADĂ, LIPEȘTI CODUL */
+
+.county-label {
+    background: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    color: #111111;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 5px;
+    box-shadow: 1px 1px 3px #555555;
+}
