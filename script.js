@@ -1,8 +1,27 @@
-const menu = document.getElementById("main-menu");
 const gameScreen = document.getElementById("game-screen");
 
 const startButton = document.getElementById("start-button");
 const backButton = document.getElementById("back-button");
+
+// =====================================
+// AFISARE MENIU
+// =====================================
+
+function showMenu() {
+    const menuScreen = document.getElementById("menu-screen");
+
+    if (menuScreen) {
+        menuScreen.classList.remove("hidden");
+    }
+}
+
+function hideMenu() {
+    const menuScreen = document.getElementById("menu-screen");
+
+    if (menuScreen) {
+        menuScreen.classList.add("hidden");
+    }
+}
 
 // =====================================
 // CONEXIUNE SERVER ONLINE
@@ -13,7 +32,10 @@ const socket = io();
 let joinedOnline = false;
 let onlinePlayers = [];
 
+// =====================================
 // PRIMIM LISTA JUCATORILOR
+// =====================================
+
 socket.on("players-update", function(players) {
 
     onlinePlayers = players;
@@ -33,25 +55,37 @@ socket.on("players-update", function(players) {
         "Loc liber"
     ];
 
+    slots.forEach(function(slot, index) {
+        if (slot) {
+            slot.textContent = "Așteaptă jucător...";
+        }
+    });
+
     players.forEach(function(player, index) {
 
         if (index < 3) {
             playerNames[index + 1] = player.name;
-            slots[index].textContent = player.name;
+
+            if (slots[index]) {
+                slots[index].textContent = player.name;
+            }
         }
 
     });
 
-    for (let i = players.length; i < 3; i++) {
-        slots[i].textContent = "Așteaptă jucător...";
-    }
+    const turnMessage = document.getElementById("turn-message");
 
-    document.getElementById("turn-message").textContent =
-        "Jucători conectați: " + players.length + "/3";
+    if (turnMessage) {
+        turnMessage.textContent =
+            "Jucători conectați: " + players.length + "/3";
+    }
 
 });
 
+// =====================================
 // PARTIDA ESTE PLINA
+// =====================================
+
 socket.on("game-full", function() {
 
     alert("Partida este deja plină! Maximum 3 jucători.");
@@ -59,11 +93,14 @@ socket.on("game-full", function() {
     joinedOnline = false;
 
     gameScreen.classList.add("hidden");
-    menu.classList.remove("hidden");
+    showMenu();
 
 });
 
+// =====================================
 // EROARE DE CONEXIUNE
+// =====================================
+
 socket.on("connect_error", function(error) {
 
     console.error("Eroare conexiune:", error);
@@ -73,7 +110,7 @@ socket.on("connect_error", function(error) {
     joinedOnline = false;
 
     gameScreen.classList.add("hidden");
-    menu.classList.remove("hidden");
+    showMenu();
 
 });
 
@@ -89,7 +126,10 @@ let territoryOwners = [];
 
 let currentPlayer = 1;
 
+// =====================================
 // NUMELE JUCATORILOR
+// =====================================
+
 let playerNames = [
     "",
     "Jucătorul 1",
@@ -97,7 +137,10 @@ let playerNames = [
     "Jucătorul 3"
 ];
 
+// =====================================
 // CULORILE JUCATORILOR
+// =====================================
+
 const neutralColor = "#3478b9";
 
 const playerColors = {
@@ -296,9 +339,7 @@ async function initializeRomaniaMap() {
                 });
 
                 layer.on("click", function() {
-
                     conquerCounty(index, countyName, layer);
-
                 });
 
             }
@@ -339,7 +380,8 @@ startButton.addEventListener("click", function() {
         return;
     }
 
-    const playerName = document.getElementById("player1").value.trim();
+    const playerName =
+        document.getElementById("player1").value.trim();
 
     if (playerName === "") {
         alert("Introdu numele tău!");
@@ -354,7 +396,7 @@ startButton.addEventListener("click", function() {
 
     socket.emit("join-game", playerName);
 
-    menu.classList.add("hidden");
+    hideMenu();
     gameScreen.classList.remove("hidden");
 
     initializeRomaniaMap();
@@ -373,6 +415,6 @@ backButton.addEventListener("click", function() {
     }
 
     gameScreen.classList.add("hidden");
-    menu.classList.remove("hidden");
+    showMenu();
 
 });
