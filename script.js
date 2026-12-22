@@ -8,7 +8,7 @@ const backButton = document.getElementById("back-button");
 // CONEXIUNE SERVER ONLINE
 // =====================================
 
-const socket = io("http://localhost:3000");
+const socket = io();
 
 let joinedOnline = false;
 let onlinePlayers = [];

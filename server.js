@@ -53,6 +53,6 @@ io.on("connection", (socket) => {
 
 });
 
-server.listen(PORT, () => {
-    console.log("CONQUIZTADOR ONLINE rulează pe portul " + PORT);
+server.listen(PORT, "0.0.0.0", () => {
+    console.log("CONQUIZTADOR REMAKE rulează pe portul " + PORT);
 });
